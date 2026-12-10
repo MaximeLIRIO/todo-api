@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .               # construit l'image depuis le Dockerfile
+    ports:
+      - "8080:5000"
+    environment:
+      REDIS_HOST: redis    # le nom du service ci-dessous
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine  # image officielle, rien à construire
+    volumes:
+      - redis-data:/data   # les données survivent aux redémarrages
+
+volumes:
+  redis-data:
